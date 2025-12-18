@@ -1188,6 +1188,27 @@ app.post("/place-order/:id", auth, async (req, res) => {
   }
 });
 
+// ------------- GET CURRENT USER (ME) -------------
+
+app.get("/api/auth/me", auth, async (req, res) => {
+  try {
+    // req.userId comes from auth middleware
+    const user = await User.findById(req.userId).select("-password");
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    return res.status(200).json({
+      status: true,
+      user,
+    });
+  } catch (error) {
+    console.error("GET /api/auth/me error:", error);
+    return res.status(500).json({ message: "Server Error" });
+  }
+});
+
 
 // ------------- Start server -------------
 
